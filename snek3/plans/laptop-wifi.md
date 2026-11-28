@@ -82,6 +82,15 @@ recorder now logs `away gw=<ip>` and never captures unless the gateway's hardwar
 router's (`HOME_MAC` in `wifi_watch.sh`; restarted, pid in `watch.pid`). The two-day clock counts only
 hours at home, so the verdict moves later by the time away.
 
+**Check at 12:50 PT 11-28: experiment 2 passed.** 47 h awake at home with Airtime Fairness off, in two
+associations (28.6 h to 15:16 PT 11-26; ~18.6 h from the return on 11-27, awake from ~18:13 PT), and no
+episode: 0 checks at ≥15% loss of 7,638, 44 with any loss (worst 10%), hourly average round trip
+4.7–5.9 ms, 1,400 B pings 0/50 lost. One check at 18:xx PT 11-27 averaged 34.6 s, a wake-from-sleep
+artifact. Before the change episodes came 15–17 h into an association; the 28.6 h one is clear of that,
+the second is just past it. **Airtime Fairness is the supported cause; keep it off.** Not proof: QoS
+state was never confirmed, and two days is two missed episodes at the old rate. The recorder stays on;
+a capture with Airtime Fairness off reopens this.
+
 **Next, in order.**
 
 1. **Still unknown on the router:** MLO on or off, and the laptop's row in the client table during an
