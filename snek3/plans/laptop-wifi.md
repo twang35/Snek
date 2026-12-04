@@ -91,6 +91,14 @@ the second is just past it. **Airtime Fairness is the supported cause; keep it o
 state was never confirmed, and two days is two missed episodes at the old rate. The recorder stays on;
 a capture with Airtime Fairness off reopens this.
 
+**Check at 10:01 PT 12-04: still no episode, 9 days after the change.** ~188 h at home, 30,474 checks,
+no capture. Four single checks reached the 15% line and none repeated on the next check: three at
+exactly 15% (3 of 20 pings; 12-02 10:56, 12-02 22:58, 12-03 12:06 PT) and one at 50% at 03:00:07 PT
+11-30, the last check before the link went down for 3 minutes. That drop is the router restarting: its
+log showed a boot at 03:02 PT on Monday 11-23, and this is 03:00 PT the Monday after, so it reboots on a
+weekly schedule. The association since then has run 4.3 days unbroken, against 15–17 h before the fix.
+**Closed as fixed by Airtime Fairness off**, with the same caveat that QoS state was never confirmed.
+
 **Next, in order.**
 
 1. **Still unknown on the router:** MLO on or off, and the laptop's row in the client table during an
