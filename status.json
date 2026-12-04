@@ -1,6 +1,6 @@
 {
-  "iso": "2026-12-04T15:20:47",
-  "ts": 1796426447.250744,
+  "iso": "2026-12-04T15:59:29",
+  "ts": 1796428769.0348432,
   "project": "snek3",
   "at_a_glance": {
     "pool": [
@@ -11,6 +11,8 @@
       "** queue paused: nothing new will start. Set \"paused\": false in runtime.json on ops to resume"
     ],
     "attention": [
+      "** ops-status has local-only commit(s): results are on the box but not on github. Retried every",
+      "    network cycle.",
       "** the scheduler exited -9 (log /home/claw/.snek3-daemon/logs/scheduler-20261125-160421.log); it is",
       "    restarted when the queue changes or a trigger asks"
     ],
@@ -1267,7 +1269,6 @@
     "b53g-ngubeta0-seed7": "done",
     "b53h-ngubeta0-seed8": "done",
     "b54-hof30k": "done",
-    "b54-hof30k-w2": "running",
     "b54-hof5000": "done",
     "b54-hof5000-w2": "done",
     "b54-stageb": "done",
@@ -3658,26 +3659,26 @@
       ]
     },
     "status_ages": {
-      "desktop": 10.586434841156006,
-      "laptop": 5602283.056975126
+      "desktop": 2321.6981053352356,
+      "laptop": 5604628.619214296
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
       "ops": "b4f66dbbae5b811dfd956a16c71fe6b12c713f0e"
     }
   },
-  "disk_free_gb": 37.5,
+  "disk_free_gb": 38.3,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-04T15:20:47",
+    "iso": "2026-12-04T15:59:29",
     "ok": true,
-    "seconds": 21.7,
-    "note": "site: 873 arms, 2456 charts (1 copied, 0 removed); 0 feed file(s) flattened, 1 local file(s) overlaid; pushed",
-    "forced": true
+    "seconds": 0.1,
+    "note": "site: nothing moved since the last build; skipped",
+    "forced": false
   },
   "load_avg": [
-    11.49560546875,
-    15.41552734375,
-    16.23388671875
+    0.0322265625,
+    0.0576171875,
+    0.03515625
   ]
 }
