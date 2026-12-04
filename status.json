@@ -1,6 +1,6 @@
 {
-  "iso": "2026-12-04T15:11:03",
-  "ts": 1796425863.4188304,
+  "iso": "2026-12-04T15:20:12",
+  "ts": 1796426412.8001754,
   "project": "snek3",
   "at_a_glance": {
     "pool": [
@@ -9,9 +9,11 @@
     "desktop_running": [
       "b54 | ngu1mix | hof30k (4 arms) | ~152h left"
     ],
-    "desktop_queued": [],
+    "desktop_queued": [
+      "** queue paused: nothing new will start. Set \"paused\": false in runtime.json on ops to resume"
+    ],
     "attention": [],
-    "desktop_remaining": "~152h of work: 152h running; clear ~Thu 23:22",
+    "desktop_remaining": "~152h of work: 152h running; clear ~Thu 23:00",
     "laptop_running": [],
     "laptop_queued": [],
     "laptop_remaining": null,
@@ -23,7 +25,7 @@
     "spawned": 1795651461.1186638,
     "last_exit": null,
     "log": "/home/claw/.snek3-daemon/logs/scheduler-20261125-160421.log",
-    "status_iso": "2026-12-04T15:08:26"
+    "status_iso": "2026-12-04T15:18:29"
   },
   "runtime": {
     "max_trainers": 4,
@@ -35,7 +37,7 @@
     "omp_num_threads": 1,
     "nice": 0,
     "disk_min_gb": 5,
-    "paused": false,
+    "paused": true,
     "drain": false,
     "auto_stage_b": true,
     "viewer": true
@@ -54,7 +56,7 @@
       ],
       "step": null,
       "max_steps": null,
-      "eta_seconds": 548056.3279226796,
+      "eta_seconds": 546134.5886486358,
       "box": "desktop"
     }
   ],
@@ -3671,26 +3673,26 @@
       ]
     },
     "status_ages": {
-      "desktop": 463.4030804634094,
-      "laptop": 5601607.940078735
+      "desktop": 433.8517961502075,
+      "laptop": 5602156.940991402
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
-      "ops": "3fc2cda4bd2b8494749990705cb49d78ac3b8061"
+      "ops": "b4f66dbbae5b811dfd956a16c71fe6b12c713f0e"
     }
   },
   "disk_free_gb": 37.5,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-04T15:11:03",
+    "iso": "2026-12-04T15:20:12",
     "ok": true,
-    "seconds": 112.7,
+    "seconds": 113.2,
     "note": "site: 873 arms, 2456 charts (1 copied, 0 removed); 0 feed file(s) flattened, 1 local file(s) overlaid; pushed",
-    "forced": false
+    "forced": true
   },
   "load_avg": [
-    17.8818359375,
-    17.27734375,
-    16.85986328125
+    17.35009765625,
+    16.734375,
+    16.669921875
   ]
 }
