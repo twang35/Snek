@@ -1,6 +1,6 @@
 {
-  "iso": "2026-12-04T15:59:29",
-  "ts": 1796428769.0348432,
+  "iso": "2026-12-04T16:23:41",
+  "ts": 1796430221.9123604,
   "project": "snek3",
   "at_a_glance": {
     "pool": [
@@ -11,8 +11,6 @@
       "** queue paused: nothing new will start. Set \"paused\": false in runtime.json on ops to resume"
     ],
     "attention": [
-      "** ops-status has local-only commit(s): results are on the box but not on github. Retried every",
-      "    network cycle.",
       "** the scheduler exited -9 (log /home/claw/.snek3-daemon/logs/scheduler-20261125-160421.log); it is",
       "    restarted when the queue changes or a trigger asks"
     ],
@@ -3659,8 +3657,8 @@
       ]
     },
     "status_ages": {
-      "desktop": 2321.6981053352356,
-      "laptop": 5604628.619214296
+      "desktop": 1447.7449951171875,
+      "laptop": 5606076.45020318
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
@@ -3670,15 +3668,15 @@
   "disk_free_gb": 38.3,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-04T15:59:29",
+    "iso": "2026-12-04T16:23:41",
     "ok": true,
-    "seconds": 0.1,
+    "seconds": 3.0,
     "note": "site: nothing moved since the last build; skipped",
     "forced": false
   },
   "load_avg": [
-    0.0322265625,
-    0.0576171875,
-    0.03515625
+    0.00146484375,
+    0.01611328125,
+    0.0
   ]
 }
