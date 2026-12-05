@@ -197,6 +197,7 @@ traps that break a run, and it costs nothing until it is invoked.
 | [`queue-batch`](skills/queue-batch/SKILL.md) | queue work on the shared queue both boxes pull from, pin it, release a stranded wave, pause/retune the desktop |
 | [`stop-run`](skills/stop-run/SKILL.md) | kill an arm or a wave on either box, and clean up its children |
 | [`desktop-deploy`](skills/desktop-deploy/SKILL.md) | get the box on new code |
+| [`desktop-display-fix`](skills/desktop-display-fix/SKILL.md) | the box's monitor is black or slow after a reboot (kernel ahead of its NVIDIA module), or it fell off Wi-Fi |
 | [`mutation-test`](skills/mutation-test/SKILL.md) | prove the tests cover a change |
 
 **A skill that fails is a bug in the skill.** Work out what happened, fix it, then edit the skill so
