@@ -1,17 +1,17 @@
 {
-  "iso": "2026-12-04T17:01:49",
-  "ts": 1796432509.8669896,
+  "iso": "2026-12-04T17:11:25",
+  "ts": 1796433085.1130154,
   "project": "snek3",
   "at_a_glance": {
     "pool": [
       "desktop holds b54-w2 (4 arms)"
     ],
     "desktop_running": [
-      "b54 | ngu1mix | hof30k (4 arms) | ~6m left"
+      "b54 | ngu1mix | hof30k (4 arms) | ~29m left"
     ],
     "desktop_queued": [],
     "attention": [],
-    "desktop_remaining": "~6m of work: 6m running; clear ~Fri 17:04",
+    "desktop_remaining": "~29m of work: 29m running; clear ~Fri 17:37",
     "laptop_running": [],
     "laptop_queued": [],
     "laptop_remaining": null,
@@ -23,7 +23,7 @@
     "spawned": 1796432123.26632,
     "last_exit": null,
     "log": "/home/claw/.snek3-daemon/logs/scheduler-20261204-165523.log",
-    "status_iso": "2026-12-04T16:58:28"
+    "status_iso": "2026-12-04T17:08:31"
   },
   "runtime": {
     "max_trainers": 4,
@@ -54,7 +54,7 @@
       ],
       "step": null,
       "max_steps": null,
-      "eta_seconds": 342.8495073112948,
+      "eta_seconds": 1762.7010628581047,
       "box": "desktop"
     }
   ],
@@ -1280,6 +1280,7 @@
     "b53g-ngubeta0-seed7": "done",
     "b53h-ngubeta0-seed8": "done",
     "b54-hof30k": "done",
+    "b54-hof30k-w2": "running",
     "b54-hof5000": "done",
     "b54-hof5000-w2": "done",
     "b54-stageb": "done",
@@ -3670,8 +3671,8 @@
       ]
     },
     "status_ages": {
-      "desktop": 250.4760525226593,
-      "laptop": 5608236.484389067
+      "desktop": 462.2998025417328,
+      "laptop": 5608831.837157011
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
@@ -3681,15 +3682,15 @@
   "disk_free_gb": 781.9,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-04T17:01:49",
+    "iso": "2026-12-04T17:11:25",
     "ok": true,
-    "seconds": 130.8,
+    "seconds": 110.6,
     "note": "site: 873 arms, 2456 charts (1 copied, 0 removed); 0 feed file(s) flattened, 1 local file(s) overlaid; pushed",
     "forced": false
   },
   "load_avg": [
-    17.0400390625,
-    11.79296875,
-    5.41259765625
+    16.892578125,
+    15.9384765625,
+    10.58056640625
   ]
 }
