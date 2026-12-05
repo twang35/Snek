@@ -324,6 +324,23 @@ under `attention`, and is never retried: fix it and queue a new id.
 By hand, if the bus is down: `snek3/desktop/deploy` over ssh (the same fast-forward) plus `sudo systemctl restart snek3-daemon` when `desktop/daemon/*`
 changed. Piping it to `tail` hides the failure and its exit code.
 
+## Where the files live: the second disk
+
+Since 2026-12-04 the repository and its worktrees are on the Samsung 980 Pro (916 GB ext4, label
+`linux-space`), not the root partition (221 GB), which twice filled and killed a wave.
+
+| path everything uses | what it really is |
+|---|---|
+| `/mnt/linux-space` | the disk, mounted by UUID from `/etc/fstab` |
+| `~/Snek`, `~/snek-bus`, `~/.snek3-laptop` | **bind mounts** of the same-named directories on that disk |
+| `~/miniconda3`, `~/.snek3-daemon` (ledger, logs) | still on the root partition |
+
+Bind mounts, not symlinks, so every absolute path (the systemd unit, `host.env`, git's worktree
+records) is unchanged and nothing resolves to a second name. All four fstab lines carry `nofail`: with
+the disk missing the box still boots and answers ssh, `~/Snek` is an empty directory, and the daemon's
+unit, which requires the mount through its `WorkingDirectory`, does not start. `df -h ~/Snek` shows the
+disk's free space; `status.json`'s `disk_free_gb` reads the same filesystem.
+
 ## Reach the box from outside the home LAN
 
 `ssh the-claw-den` resolves by mDNS on the home LAN and falls back to the router's port forward when the
