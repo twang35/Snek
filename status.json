@@ -1,15 +1,17 @@
 {
-  "iso": "2026-12-04T16:55:26",
-  "ts": 1796432126.3379717,
+  "iso": "2026-12-04T17:01:49",
+  "ts": 1796432509.8669896,
   "project": "snek3",
   "at_a_glance": {
     "pool": [
       "desktop holds b54-w2 (4 arms)"
     ],
-    "desktop_running": [],
+    "desktop_running": [
+      "b54 | ngu1mix | hof30k (4 arms) | ~6m left"
+    ],
     "desktop_queued": [],
     "attention": [],
-    "desktop_remaining": null,
+    "desktop_remaining": "~6m of work: 6m running; clear ~Fri 17:04",
     "laptop_running": [],
     "laptop_queued": [],
     "laptop_remaining": null,
@@ -21,7 +23,7 @@
     "spawned": 1796432123.26632,
     "last_exit": null,
     "log": "/home/claw/.snek3-daemon/logs/scheduler-20261204-165523.log",
-    "status_iso": "2026-12-04T15:18:29"
+    "status_iso": "2026-12-04T16:58:28"
   },
   "runtime": {
     "max_trainers": 4,
@@ -39,7 +41,23 @@
     "viewer": true
   },
   "config_notes": [],
-  "running": [],
+  "running": [
+    {
+      "id": "b54-hof30k-w2",
+      "type": "eval",
+      "policy": "b54e-ngu1mix-seed5",
+      "policies": [
+        "b54e-ngu1mix-seed5",
+        "b54f-ngu1mix-seed6",
+        "b54g-ngu1mix-seed7",
+        "b54h-ngu1mix-seed8"
+      ],
+      "step": null,
+      "max_steps": null,
+      "eta_seconds": 342.8495073112948,
+      "box": "desktop"
+    }
+  ],
   "ledger": {
     "b1b-baseline-seed2": "done",
     "b1c-baseline-seed3": "done",
@@ -3652,8 +3670,8 @@
       ]
     },
     "status_ages": {
-      "desktop": 793.0556213855743,
-      "laptop": 5607980.931271553
+      "desktop": 250.4760525226593,
+      "laptop": 5608236.484389067
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
@@ -3663,15 +3681,15 @@
   "disk_free_gb": 781.9,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-04T16:55:26",
+    "iso": "2026-12-04T17:01:49",
     "ok": true,
-    "seconds": 3.1,
-    "note": "site: nothing moved since the last build; skipped",
+    "seconds": 130.8,
+    "note": "site: 873 arms, 2456 charts (1 copied, 0 removed); 0 feed file(s) flattened, 1 local file(s) overlaid; pushed",
     "forced": false
   },
   "load_avg": [
-    0.58935546875,
-    0.1796875,
-    0.06201171875
+    17.0400390625,
+    11.79296875,
+    5.41259765625
   ]
 }
