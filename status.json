@@ -1,6 +1,6 @@
 {
-  "iso": "2026-12-05T02:21:14",
-  "ts": 1796466074.476906,
+  "iso": "2026-12-05T02:31:21",
+  "ts": 1796466681.5642045,
   "project": "snek3",
   "at_a_glance": {
     "pool": [
@@ -11,7 +11,7 @@
     ],
     "desktop_queued": [],
     "attention": [],
-    "desktop_remaining": "~20h of work: 20h running; clear ~Sat 22:08",
+    "desktop_remaining": "~20h of work: 20h running; clear ~Sat 22:25",
     "laptop_running": [],
     "laptop_queued": [],
     "laptop_remaining": null,
@@ -23,7 +23,7 @@
     "spawned": 1796432123.26632,
     "last_exit": null,
     "log": "/home/claw/.snek3-daemon/logs/scheduler-20261204-165523.log",
-    "status_iso": "2026-12-05T02:18:38"
+    "status_iso": "2026-12-05T02:28:40"
   },
   "runtime": {
     "max_trainers": 4,
@@ -54,7 +54,7 @@
       ],
       "step": null,
       "max_steps": null,
-      "eta_seconds": 71401.02185800826,
+      "eta_seconds": 71828.66840007088,
       "box": "desktop"
     }
   ],
@@ -3671,8 +3671,8 @@
       ]
     },
     "status_ages": {
-      "desktop": 492.79056119918823,
-      "laptop": 5641820.46192193
+      "desktop": 493.0655605792999,
+      "laptop": 5642427.212831497
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
@@ -3682,15 +3682,15 @@
   "disk_free_gb": 781.9,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-05T02:21:14",
+    "iso": "2026-12-05T02:31:21",
     "ok": true,
-    "seconds": 111.3,
+    "seconds": 111.4,
     "note": "site: 873 arms, 2456 charts (1 copied, 0 removed); 0 feed file(s) flattened, 1 local file(s) overlaid; pushed",
     "forced": false
   },
   "load_avg": [
-    16.98681640625,
-    16.77001953125,
-    16.75048828125
+    17.73583984375,
+    16.76611328125,
+    16.64404296875
   ]
 }
