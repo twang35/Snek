@@ -332,14 +332,16 @@ Since 2026-12-04 the repository and its worktrees are on the Samsung 980 Pro (91
 | path everything uses | what it really is |
 |---|---|
 | `/mnt/linux-space` | the disk, mounted by UUID from `/etc/fstab` |
-| `~/Snek`, `~/snek-bus`, `~/.snek3-laptop` | **bind mounts** of the same-named directories on that disk |
+| `~/Snek`, `~/snek-bus`, `~/.snek3-laptop` | **symlinks** to the same-named directories on that disk |
 | `~/miniconda3`, `~/.snek3-daemon` (ledger, logs) | still on the root partition |
 
-Bind mounts, not symlinks, so every absolute path (the systemd unit, `host.env`, git's worktree
-records) is unchanged and nothing resolves to a second name. All four fstab lines carry `nofail`: with
-the disk missing the box still boots and answers ssh, `~/Snek` is an empty directory, and the daemon's
-unit, which requires the mount through its `WorkingDirectory`, does not start. `df -h ~/Snek` shows the
-disk's free space; `status.json`'s `disk_free_gb` reads the same filesystem.
+That is the whole of it: one fstab line and three `ln -s`. The project itself knows only `~/Snek`, so a
+box with one drive needs neither (the user, 2026-12-04, who had bind mounts replaced with this for
+that reason). The systemd unit, `host.env` and git's worktree records keep their `/home/claw/...` paths;
+the one visible difference is that `git rev-parse --show-toplevel` and anything else that resolves a
+path prints `/mnt/linux-space/Snek`. The fstab line carries `nofail`: with the disk missing the box
+still boots and answers ssh, `~/Snek` is a dangling link, and the daemon fails at its
+`WorkingDirectory` and retries every 10 s. `df -h ~/Snek/` shows the disk's free space.
 
 ## Reach the box from outside the home LAN
 
