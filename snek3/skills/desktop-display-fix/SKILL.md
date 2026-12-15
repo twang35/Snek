@@ -54,9 +54,34 @@ desktop. Cause not identified; a reboot cleared it. The one trace was six
 `Failed to create offscreen effect framebuffer` lines from `gnome-shell` in
 `journalctl --user -b`, absent from the three boots before.
 
-Next time, before rebooting: have the user press Alt+F2, type `r`, Enter (restarts the shell on X11,
-windows survive) and see if that alone fixes it; and time the mouse's evdev reports while the user
-moves it, to separate a dropping radio link (Logi Bolt receiver) from late drawing.
+The user's description: menus **popped in with no transition** and the pointer skipped; after the
+reboot menus fade and expand smoothly. So frames or animations were being dropped, which argues
+against the mouse. A reboot resets everything at once, so it identified nothing.
+
+**Next time, do not reboot first.** Capture, then try the fixes in order, smallest first, asking the
+user after each whether it is smooth:
+
+```
+ssh the-claw-den 'export DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority; uptime;
+  gsettings get org.gnome.desktop.interface enable-animations;
+  xrandr --current | grep "\*"; nvidia-settings -q SyncToVBlank -t;
+  nvidia-smi --query-gpu=pstate,utilization.gpu,memory.used,clocks.gr --format=csv,noheader;
+  grep MHz /proc/cpuinfo | sort -t: -k2 -n | sed -n "1p;\$p";
+  ps -Ao pcpu=,etime=,command= --sort=-pcpu | head -5;
+  journalctl --user -b --no-pager | grep -cE "offscreen effect framebuffer";
+  loginctl list-sessions --no-legend; xset q | grep -A2 DPMS'
+```
+
+| theory | what would show it | the test that isolates it |
+|---|---|---|
+| shell's GL state damaged, most likely on the monitor waking from sleep | the `offscreen effect framebuffer` lines, stamped at the wake | Alt+F2, `r`, Enter (restarts the shell on X11, windows survive). Smooth after = this |
+| animations switched off, not drawn slowly | `enable-animations` reads `false`, or it reads `true` and menus still pop in (the shell also turns them off itself for a remote-control session or software rendering) | `gsettings set org.gnome.desktop.interface enable-animations true`; note whether a Chrome Remote Desktop client was connected |
+| frame pacing lost after the display slept: shell drawing off a fallback timer, not the 60 Hz vblank | lag began at a wake; mode still reads 60 Hz | `xset dpms force off; sleep 3; xset dpms force on`, then a re-modeset: `xrandr --output HDMI-0 --mode 3840x2160 --rate 60` |
+| GPU or CPU stuck in a low power state | `pstate` not P0 or a low `clocks.gr` while the user drags a window; every core near its minimum MHz | rerun the capture while the user drags a window; CPU governor is `powersave` (EPP `balance_performance`) |
+| X server or driver stalling, below the shell | `Xorg` high in the CPU list while the pointer moves; new NVRM / Xid lines in `sudo dmesg` | if the shell restart did not help: log out and in (restarts Xorg, keeps the driver loaded). Smooth after = Xorg; still bad = driver, reboot |
+| mouse radio (Logi Bolt receiver, 2.4 GHz) | evdev report gaps over 20 ms while moving | least likely, it does not explain missing transitions. Time the reports on `/dev/input/by-id/*Logitech*event-mouse` while the user moves it |
+
+Write what the capture showed and which step cleared it back into this section.
 
 ## The GRUB menu draws at 1080p
 
