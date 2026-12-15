@@ -46,6 +46,24 @@ ssh the-claw-den 'sudo -n systemctl reboot'
 After the reboot, in a separate ssh: `nvidia-smi` lists `Xorg` and `gnome-shell`, and `/proc/cmdline`
 has no `nomodeset`.
 
+## Laggy desktop with a healthy driver (2026-12-15)
+
+Mouse skipping and menus trailing the pointer after ~7.5 h of uptime, with the module matched, 4K at
+60 Hz, the box idle and no USB resets. So the mismatch above is **not** the only cause of a laggy
+desktop. Cause not identified; a reboot cleared it. The one trace was six
+`Failed to create offscreen effect framebuffer` lines from `gnome-shell` in
+`journalctl --user -b`, absent from the three boots before.
+
+Next time, before rebooting: have the user press Alt+F2, type `r`, Enter (restarts the shell on X11,
+windows survive) and see if that alone fixes it; and time the mouse's evdev reports while the user
+moves it, to separate a dropping radio link (Logi Bolt receiver) from late drawing.
+
+## The GRUB menu draws at 1080p
+
+`/etc/default/grub` has `GRUB_GFXMODE=1920x1080,1280x720,auto` and `GRUB_GFXPAYLOAD_LINUX=keep`
+(2026-12-15; backup `/etc/default/grub.bak-20261215`). At the panel's native 4K the Ubuntu/Windows
+chooser redrew so slowly that keys lagged and repeated. Still slow: `GRUB_TERMINAL=console`.
+
 ## When ssh does not reach the box
 
 The user has a text console (GRUB, edit the entry, add `nomodeset`, log in as `claw`); work through
