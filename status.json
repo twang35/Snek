@@ -1,6 +1,6 @@
 {
-  "iso": "2026-12-15T08:49:27",
-  "ts": 1797353367.8922348,
+  "iso": "2026-12-15T08:59:11",
+  "ts": 1797353951.974627,
   "project": "snek3",
   "at_a_glance": {
     "pool": [],
@@ -3651,8 +3651,8 @@
       ]
     },
     "status_ages": {
-      "desktop": 609.1606588363647,
-      "laptop": 6529222.403667688
+      "desktop": 579.1327114105225,
+      "laptop": 6529806.6953110695
     },
     "heads": {
       "claims": "61dbc47e2f04a4d2be09c424896d975aa0771556",
@@ -3662,15 +3662,15 @@
   "disk_free_gb": 781.9,
   "head": "847c62c37f23",
   "site": {
-    "iso": "2026-12-15T08:49:27",
+    "iso": "2026-12-15T08:59:11",
     "ok": true,
-    "seconds": 3.2,
+    "seconds": 3.0,
     "note": "site: nothing moved since the last build; skipped",
     "forced": false
   },
   "load_avg": [
-    0.03662109375,
-    0.025390625,
+    0.0,
+    0.0,
     0.0
   ]
 }
